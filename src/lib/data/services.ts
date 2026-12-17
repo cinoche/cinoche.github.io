@@ -36,6 +36,7 @@ export const services: Service[] = [
   { id: 'tvaplus', name: 'TVA+', url: 'https://www.tvaplus.ca', logo: 'logos/tvaplus.png', category: 'tv' },
   { id: 'youtubetv', name: 'YouTube TV', url: 'https://tv.youtube.com/', logo: 'logos/youtubetv.png', category: 'tv' },
   { id: 'sling', name: 'Sling', url: 'https://www.sling.com/', logo: 'logos/sling.png', category: 'tv' },
+  { id: 'famelack', name: 'Famelack', url: 'https://famelack.com/', logo: 'logos/famelack.png', category: 'tv' },
   // Sports
   { id: 'dazn', name: 'DAZN', url: 'https://www.dazn.com/', logo: 'logos/dazn.png', category: 'sports' },
   { id: 'fubo', name: 'FuboTV', url: 'https://www.fubo.tv/welcome', logo: 'logos/fubo.png', category: 'sports' },

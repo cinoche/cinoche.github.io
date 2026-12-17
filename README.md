@@ -36,7 +36,7 @@ Please check the [existing issues](https://github.com/cinoche/cinoche.github.io/
 | Category | Services |
 |---|---|
 | Streaming | Netflix, Prime Video, Disney+, Apple TV+, Crave, Max, Hulu, Peacock, Paramount+, Plex, Tou.TV, CBC Gem, Pluto TV, Tubi, Crunchyroll, TikTok, YouTube |
-| TV | Bell Fibe TV, Helix TV, Citytv+, TVA+, YouTube TV, Sling |
+| TV | Bell Fibe TV, Helix TV, Citytv+, TVA+, YouTube TV, Sling, Famelack |
 | Sports | DAZN, Twitch, TSN, RDS, FuboTV |
 | Music | YouTube Music, Ohdio, TuneIn |
 | Games | Chess.com, Poki, GeForce Now, Xbox Cloud |
