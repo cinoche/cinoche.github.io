@@ -50,7 +50,7 @@ const dict = {
       "Position refusée. Autorisez la localisation pour ce site dans le navigateur de la voiture, puis rechargez la page.",
     'waze.nogeo': "La géolocalisation n'est pas disponible dans ce navigateur.",
     'waze.stale':
-      "Si la position ne se met plus à jour, annulez l'itinéraire dans la navigation de la voiture.",
+      "Aucune nouvelle position GPS depuis un moment. C'est normal à l'arrêt ; en roulant, annulez l'itinéraire dans la navigation de la voiture.",
     'waze.next': 'prochaine vérif. dans {s} s',
     'waze.fixAgo': 'position il y a {age}',
     'waze.recentred': 'recentrée',
@@ -103,7 +103,7 @@ const dict = {
       "Location access denied. Allow location for this site in the car's browser, then reload the page.",
     'waze.nogeo': 'Geolocation is not available in this browser.',
     'waze.stale':
-      "If the position stops updating, cancel the route in the car's navigation.",
+      "No new GPS position for a while. That's normal when parked; if you are driving, cancel the route in the car's navigation.",
     'waze.next': 'next check in {s} s',
     'waze.fixAgo': 'fix {age} ago',
     'waze.recentred': 're-centred',
