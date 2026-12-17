@@ -54,7 +54,7 @@ export const services: Service[] = [
   { id: 'xboxcloud', name: 'Xbox Cloud', url: 'https://www.xbox.com/play/', logo: 'logos/xboxcloud.png', category: 'games' },
   // Outils / Tools
   { id: 'gmaps', name: 'Google Maps', url: 'https://www.google.com/maps', logo: 'logos/gmaps.png', category: 'tools' },
-  { id: 'wazelive', name: 'Waze Live Map', url: 'https://www.waze.com/live-map', logo: 'logos/waze.png', category: 'tools' },
+  { id: 'wazelive', name: 'Waze', url: '/?app=waze', logo: 'logos/waze.png', category: 'tools' },
   { id: 'abrp', name: 'ABRP', url: 'https://abetterrouteplanner.com', logo: 'logos/abrp.png', category: 'tools' },
   { id: 'plugshare', name: 'PlugShare', url: 'https://www.plugshare.com', logo: 'logos/plugshare.png', category: 'tools' },
   { id: 'windy', name: 'Windy', url: 'https://www.windy.com', logo: 'logos/windy.png', category: 'tools' },
