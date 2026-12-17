@@ -224,7 +224,8 @@
   }
 
   .topleft {
-    top: 16px;
+    /* below the embed's own header and search box, which stay usable */
+    top: 110px;
     left: 16px;
     align-items: flex-start;
     max-width: calc(100% - 32px);
