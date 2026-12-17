@@ -12,7 +12,7 @@ Cinoche is a media launcher optimized for the Tesla in-car browser. It presents 
 - **Recently Used row** — the apps you launch most often appear at the top on your next visit, stored locally in the browser
 - **Instant search** — filter tiles by name, or type a URL / search query and press Enter to navigate directly
 - **Fullscreen mode** — tap the fullscreen button in the upper-right corner to enter Tesla theater (fullscreen) mode via a YouTube redirect; one additional tap on the YouTube page is required to confirm
-- **Waze follow mode** — the Waze tile opens a full-screen map that re-centres on the car every 10 s, in an iOS-style (Apple Maps / CarPlay) skin: speed readout, current street and city, clock, a "Where to?" sheet with recent destinations that opens full Waze with directions, zoom controls, and a link to full Waze. Allow the car's GPS (location) for the site in the browser. The street name is looked up with [Photon](https://photon.komoot.io) (komoot), and a typed destination is resolved with it too, so Photon receives the car's position
+- **Waze follow mode** — the Waze tile opens a full-screen map that re-centres on the car every 10 s, in an iOS-style (Apple Maps / CarPlay) skin: speed readout, current street and city, clock, zoom controls, and one tap to the full Waze app for search and directions. Allow the car's GPS (location) for the site in the browser. The street name is looked up with [Photon](https://photon.komoot.io) (komoot), which receives the car's position
 - **Animated backgrounds** — Gradient, Stars, Road, Aurora, Grid, or Random
 - **Bilingual UI** — English and French, remembered per device
 - **PWA** — installs as a web app and loads instantly even on a weak signal

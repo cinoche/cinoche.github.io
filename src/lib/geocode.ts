@@ -1,6 +1,6 @@
 // Photon (komoot) geocoding for the Waze view. Photon answers with
 // `Access-Control-Allow-Origin: *`, so the browser calls it directly; it
-// receives the car's position (reverse) or the typed destination (search).
+// receives the car's position.
 import type { Locale } from './i18n.svelte'
 import type { LatLon } from './waze'
 
@@ -36,20 +36,4 @@ export async function reverseStreet(
   if (!f || !street) return null
   const p = f.properties
   return { street, city: p.city ?? p.district ?? p.county ?? '' }
-}
-
-// Best match for a typed destination, biased towards `near`; null when none
-export async function searchPlace(
-  text: string,
-  near: LatLon,
-  locale: Locale,
-  signal?: AbortSignal,
-): Promise<LatLon | null> {
-  const q =
-    `q=${encodeURIComponent(text)}&lat=${near.lat.toFixed(5)}&lon=${near.lon.toFixed(5)}` +
-    `&lang=${locale}&limit=1`
-  const [f] = await photon(`${PHOTON}/api/?${q}`, signal)
-  if (!f) return null
-  const [lon, lat] = f.geometry.coordinates
-  return { lat, lon }
 }

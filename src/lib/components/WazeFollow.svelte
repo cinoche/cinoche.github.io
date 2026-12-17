@@ -17,7 +17,6 @@
     type TimedFix,
   } from '../waze'
   import Icon from './Icon.svelte'
-  import WazeDestination from './WazeDestination.svelte'
 
   const REFRESH_MS = 10_000
   const MOVE_THRESHOLD_M = 25
@@ -66,7 +65,6 @@
   let lastCheck = $state<'recentred' | 'still' | null>(null)
   let speed = $state<number | null>(null)
   let place = $state<Place | null>(null)
-  let destOpen = $state(false)
 
   // what the visible map is centred on; `live` once centred on a real fix
   let shown = $state({ ...initialCentre, zoom: initialZoom, live: false })
@@ -310,11 +308,8 @@
       <span class="value">{speedText}</span>
       <span class="unit">km/h</span>
     </div>
-    <button class="whereto" onclick={() => (destOpen = true)}>
-      <Icon name="search" size={30} />{i18n.t('waze.whereTo')}
-    </button>
     <div class="side">
-      <a class="tinted" href={deepLink}><Icon name="locate" size={20} />{i18n.t('waze.openFull')}</a>
+      <a class="primary" href={deepLink}><Icon name="locate" size={26} />{i18n.t('waze.openFull')}</a>
       {#if showFullscreen}
         <button
           class="tinted square"
@@ -326,7 +321,6 @@
     </div>
   </div>
 
-  <WazeDestination bind:open={destOpen} near={fix ?? shown} />
 </div>
 
 <style>
@@ -457,7 +451,7 @@
      locate and zoom buttons (bottom right). */
   .bottom {
     left: 84px;
-    right: 84px;
+    max-width: calc(100% - 168px);
     bottom: 48px;
     align-items: center;
     padding: 12px 12px 12px 24px;
@@ -490,18 +484,17 @@
     color: var(--label2);
   }
 
-  .whereto {
-    flex: 1;
-    min-width: 0;
+  .primary {
     min-height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: 0 24px;
-    font-size: 28px;
+    padding: 0 32px;
+    font-size: 26px;
     font-weight: 600;
     color: #fff;
+    text-decoration: none;
     background: var(--blue);
     border-radius: 999px;
   }
@@ -533,7 +526,7 @@
     padding: 0;
   }
 
-  .whereto,
+  .primary,
   .tinted,
   .back,
   .zoom button {
@@ -542,7 +535,7 @@
       opacity 150ms ease-out;
   }
 
-  .whereto:active,
+  .primary:active,
   .tinted:active,
   .back:active,
   .zoom button:active:not(:disabled) {
@@ -652,7 +645,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .whereto,
+    .primary,
     .tinted,
     .back,
     .zoom button,

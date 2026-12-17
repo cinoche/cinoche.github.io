@@ -1,4 +1,4 @@
-// Helpers for the Waze follow view: embed URL, deep link and distance.
+// Helpers for the Waze follow view: embed URL, deep link, distance and speed.
 export const MIN_ZOOM = 3
 export const MAX_ZOOM = 17
 export const DEFAULT_ZOOM = 15
@@ -36,12 +36,6 @@ export function distanceM(a: LatLon, b: LatLon): number {
   return 2 * 6371000 * Math.asin(Math.sqrt(h))
 }
 
-// Full Waze with directions to a point. `ul?q=` is not used: on a desktop-class
-// browser (the car's included) it only shows the "Don't have Waze yet?" page.
-export function navigateUrl(c: LatLon): string {
-  return `https://www.waze.com/ul?ll=${c.lat.toFixed(6)},${c.lon.toFixed(6)}&navigate=yes`
-}
-
 export interface TimedFix extends LatLon {
   t: number // ms
 }
@@ -62,14 +56,4 @@ export function speedKmh(
   const dt = prev ? cur.t - prev.t : 0
   if (!prev || dt < MIN_SPEED_DT_MS) return null
   return (distanceM(prev, cur) / (dt / 1000)) * 3.6
-}
-
-export const MAX_RECENTS = 5
-
-// Newest first, one entry per destination (case-insensitive), capped
-export function addRecent(list: string[], q: string): string[] {
-  const text = q.trim()
-  if (!text) return list
-  const key = text.toLowerCase()
-  return [text, ...list.filter((x) => x.toLowerCase() !== key)].slice(0, MAX_RECENTS)
 }
