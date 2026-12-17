@@ -51,6 +51,10 @@ const dict = {
     'waze.nogeo': "La géolocalisation n'est pas disponible dans ce navigateur.",
     'waze.stale':
       "Si la position ne se met plus à jour, annulez l'itinéraire dans la navigation de la voiture.",
+    'waze.next': 'prochaine vérif. dans {s} s',
+    'waze.fixAgo': 'position il y a {age}',
+    'waze.recentred': 'recentrée',
+    'waze.still': 'immobile',
   },
   en: {
     search: 'Search or enter an address…',
@@ -100,6 +104,10 @@ const dict = {
     'waze.nogeo': 'Geolocation is not available in this browser.',
     'waze.stale':
       "If the position stops updating, cancel the route in the car's navigation.",
+    'waze.next': 'next check in {s} s',
+    'waze.fixAgo': 'fix {age} ago',
+    'waze.recentred': 're-centred',
+    'waze.still': 'not moving',
   },
 } as const
 

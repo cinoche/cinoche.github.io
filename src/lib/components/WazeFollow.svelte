@@ -52,6 +52,10 @@
   let fix = $state<Fix | null>(null)
   let denied = $state(false)
   let now = $state(Date.now())
+  // start of the current 10 s check; the countdown, the progress bar and the
+  // check itself all derive from it, so they cannot drift apart
+  let tickStart = $state(Date.now())
+  let lastCheck = $state<'recentred' | 'still' | null>(null)
 
   // what the visible map is centred on; `live` once centred on a real fix
   let shown = $state({ ...initialCentre, zoom: initialZoom, live: false })
@@ -76,9 +80,48 @@
   function refresh() {
     const zoomChanged = zoom !== shown.zoom
     const moved = fix !== null && (!shown.live || distanceM(shown, fix) > MOVE_THRESHOLD_M)
-    if (!zoomChanged && !moved) return
+    if (!zoomChanged && !moved) {
+      if (fix) lastCheck = 'still'
+      return
+    }
+    lastCheck = 'recentred'
     if (fix) recentre(fix, true)
     else recentre(shown, shown.live)
+  }
+
+  function onFix(p: GeolocationPosition) {
+    denied = false
+    fix = {
+      lat: p.coords.latitude,
+      lon: p.coords.longitude,
+      accuracy: p.coords.accuracy,
+      at: Date.now(),
+    }
+  }
+
+  function onGeoError(e: GeolocationPositionError) {
+    denied = e.code === e.PERMISSION_DENIED
+  }
+
+  // watchPosition only calls back when the position changes, so a parked car
+  // gets no fix and its age would climb: ask for a fresh one on every tick
+  function tick() {
+    tickStart = Date.now()
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        onFix(p)
+        refresh()
+      },
+      (e) => {
+        onGeoError(e)
+        refresh()
+      },
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 9000,
+      },
+    )
   }
 
   function onLoad(i: number) {
@@ -104,33 +147,44 @@
     if (!hasGeo) return
     const id = navigator.geolocation.watchPosition(
       (p) => {
-        denied = false
-        fix = {
-          lat: p.coords.latitude,
-          lon: p.coords.longitude,
-          accuracy: p.coords.accuracy,
-          at: Date.now(),
-        }
+        onFix(p)
         if (!shown.live) refresh() // first fix: don't wait for the next tick
       },
-      (e) => {
-        denied = e.code === e.PERMISSION_DENIED
-      },
+      onGeoError,
       { enableHighAccuracy: true, maximumAge: 0 },
     )
-    const refreshTimer = setInterval(refresh, REFRESH_MS)
-    const clockTimer = setInterval(() => (now = Date.now()), 1000)
+    tickStart = Date.now()
+    // one clock drives the display and the check
+    const clock = setInterval(() => {
+      now = Date.now()
+      if (now - tickStart >= REFRESH_MS) tick()
+    }, 250)
     return () => {
       navigator.geolocation.clearWatch(id)
-      clearInterval(refreshTimer)
-      clearInterval(clockTimer)
+      clearInterval(clock)
     }
   })
 
   const ageS = $derived(fix ? Math.max(0, Math.round((now - fix.at) / 1000)) : 0)
   const stale = $derived(fix !== null && ageS > STALE_S)
   const age = $derived(ageS < 60 ? `${ageS} s` : `${Math.floor(ageS / 60)} min`)
-  const chip = $derived(fix ? `GPS ±${Math.round(fix.accuracy)} m · ${age}` : null)
+  const remainingMs = $derived(Math.max(0, tickStart + REFRESH_MS - now))
+  const countdownS = $derived(Math.min(REFRESH_MS / 1000, Math.max(1, Math.ceil(remainingMs / 1000))))
+  const chip = $derived(
+    fix
+      ? `GPS ±${Math.round(fix.accuracy)} m · ${i18n.t('waze.next').replace('{s}', String(countdownS))}`
+      : null,
+  )
+  const detail = $derived(
+    fix
+      ? [
+          i18n.t('waze.fixAgo').replace('{age}', age),
+          lastCheck ? i18n.t(lastCheck === 'still' ? 'waze.still' : 'waze.recentred') : null,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : null,
+  )
   const message = $derived(
     !hasGeo
       ? i18n.t('waze.nogeo')
@@ -159,7 +213,13 @@
   <div class="topleft">
     <a class="btn icon" href="/" aria-label={i18n.t('waze.back')} title={i18n.t('waze.back')}>←</a>
     <div class="status" class:warn={!chip || stale}>
-      {#if chip}<span class="chip">{chip}</span>{/if}
+      {#if chip}
+        <span class="chip">{chip}</span>
+        <span class="detail">{detail}</span>
+        <span class="bar" aria-hidden="true"
+          ><span style:width="{(remainingMs / REFRESH_MS) * 100}%"></span></span
+        >
+      {/if}
       {#if message}<span class="msg">{message}</span>{/if}
     </div>
   </div>
@@ -293,7 +353,7 @@
     justify-content: center;
     padding: 8px 18px;
     max-width: 520px;
-    font-size: 17px;
+    font-size: 20px;
     background: rgba(21, 27, 41, 0.88);
     backdrop-filter: blur(12px);
     border: 1px solid var(--border);
@@ -304,6 +364,28 @@
   .chip {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+  }
+
+  .detail {
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    /* matches the 250 ms clock, so the bar empties smoothly */
+    transition: width 250ms linear;
   }
 
   .status.warn {
