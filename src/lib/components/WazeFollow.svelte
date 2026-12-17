@@ -391,7 +391,6 @@
   .glass {
     background: var(--glass);
     backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
     border: 0.5px solid var(--hairline);
     border-radius: 22px;
     box-shadow: var(--shadow);
