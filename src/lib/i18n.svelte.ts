@@ -55,6 +55,10 @@ const dict = {
     'waze.fixAgo': 'position il y a {age}',
     'waze.recentred': 'recentrée',
     'waze.still': 'immobile',
+    'waze.whereTo': 'Où allez-vous ?',
+    'waze.recents': 'Récents',
+    'waze.noMatch': 'Aucun résultat pour cette recherche.',
+    'waze.searchFailed': 'Recherche impossible pour le moment. Réessayez.',
   },
   en: {
     search: 'Search or enter an address…',
@@ -108,6 +112,10 @@ const dict = {
     'waze.fixAgo': 'fix {age} ago',
     'waze.recentred': 're-centred',
     'waze.still': 'not moving',
+    'waze.whereTo': 'Where to?',
+    'waze.recents': 'Recents',
+    'waze.noMatch': 'No match for that search.',
+    'waze.searchFailed': 'Search is unavailable right now. Try again.',
   },
 } as const
 

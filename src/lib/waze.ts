@@ -35,3 +35,41 @@ export function distanceM(a: LatLon, b: LatLon): number {
     Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2
   return 2 * 6371000 * Math.asin(Math.sqrt(h))
 }
+
+// Full Waze with directions to a point. `ul?q=` is not used: on a desktop-class
+// browser (the car's included) it only shows the "Don't have Waze yet?" page.
+export function navigateUrl(c: LatLon): string {
+  return `https://www.waze.com/ul?ll=${c.lat.toFixed(6)},${c.lon.toFixed(6)}&navigate=yes`
+}
+
+export interface TimedFix extends LatLon {
+  t: number // ms
+}
+
+// Successive fixes closer than this are too noisy to give a speed
+export const MIN_SPEED_DT_MS = 2000
+
+// km/h from the browser's own speed (m/s) when it gives one, else from the
+// distance between two fixes at least MIN_SPEED_DT_MS apart; null = no new value
+export function speedKmh(
+  reported: number | null | undefined,
+  prev: TimedFix | null,
+  cur: TimedFix,
+): number | null {
+  if (typeof reported === 'number' && Number.isFinite(reported) && reported >= 0) {
+    return reported * 3.6
+  }
+  const dt = prev ? cur.t - prev.t : 0
+  if (!prev || dt < MIN_SPEED_DT_MS) return null
+  return (distanceM(prev, cur) / (dt / 1000)) * 3.6
+}
+
+export const MAX_RECENTS = 5
+
+// Newest first, one entry per destination (case-insensitive), capped
+export function addRecent(list: string[], q: string): string[] {
+  const text = q.trim()
+  if (!text) return list
+  const key = text.toLowerCase()
+  return [text, ...list.filter((x) => x.toLowerCase() !== key)].slice(0, MAX_RECENTS)
+}
