@@ -1,0 +1,37 @@
+// Helpers for the Waze follow view: embed URL, deep link and distance.
+export const MIN_ZOOM = 3
+export const MAX_ZOOM = 17
+export const DEFAULT_ZOOM = 15
+
+// Montréal, shown until the first GPS fix when nothing was stored
+export const DEFAULT_CENTER = { lat: 45.5017, lon: -73.5673 }
+
+export interface LatLon {
+  lat: number
+  lon: number
+}
+
+export const clampZoom = (z: number): number => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z)))
+
+// Waze's official embed has no JS API: re-centring means loading a new URL.
+export function embedUrl(c: LatLon, zoom: number, pin: boolean, locale: 'fr' | 'en'): string {
+  const lang = locale === 'fr' ? 'fr/' : ''
+  const q = `zoom=${clampZoom(zoom)}&lat=${c.lat.toFixed(5)}&lon=${c.lon.toFixed(5)}&pin=${pin ? 1 : 0}`
+  return `https://embed.waze.com/${lang}iframe?${q}`
+}
+
+// Opens the full Waze live map at that spot, for search and directions
+export function fullWazeUrl(c: LatLon, zoom: number): string {
+  return `https://www.waze.com/ul?ll=${c.lat.toFixed(5)},${c.lon.toFixed(5)}&z=${clampZoom(zoom)}`
+}
+
+// Great-circle distance in metres (haversine)
+export function distanceM(a: LatLon, b: LatLon): number {
+  const rad = Math.PI / 180
+  const dLat = (b.lat - a.lat) * rad
+  const dLon = (b.lon - a.lon) * rad
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2
+  return 2 * 6371000 * Math.asin(Math.sqrt(h))
+}

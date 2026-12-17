@@ -40,6 +40,17 @@ const dict = {
     'bg.grid': 'Grille',
     'bg.random': 'Aléatoire',
     close: 'Fermer',
+    'waze.title': 'Waze, carte qui suit la voiture',
+    'waze.back': 'Retour à Cinoche',
+    'waze.zoomIn': 'Zoom avant',
+    'waze.zoomOut': 'Zoom arrière',
+    'waze.openFull': 'Ouvrir Waze complet',
+    'waze.waiting': 'En attente de la position GPS…',
+    'waze.denied':
+      "Position refusée. Autorisez la localisation pour ce site dans le navigateur de la voiture, puis rechargez la page.",
+    'waze.nogeo': "La géolocalisation n'est pas disponible dans ce navigateur.",
+    'waze.stale':
+      "Si la position ne se met plus à jour, annulez l'itinéraire dans la navigation de la voiture.",
   },
   en: {
     search: 'Search or enter an address…',
@@ -78,6 +89,17 @@ const dict = {
     'bg.grid': 'Grid',
     'bg.random': 'Random',
     close: 'Close',
+    'waze.title': 'Waze, map that follows the car',
+    'waze.back': 'Back to Cinoche',
+    'waze.zoomIn': 'Zoom in',
+    'waze.zoomOut': 'Zoom out',
+    'waze.openFull': 'Open full Waze',
+    'waze.waiting': 'Waiting for GPS position…',
+    'waze.denied':
+      "Location access denied. Allow location for this site in the car's browser, then reload the page.",
+    'waze.nogeo': 'Geolocation is not available in this browser.',
+    'waze.stale':
+      "If the position stops updating, cancel the route in the car's navigation.",
   },
 } as const
 

@@ -12,6 +12,7 @@ Cinoche is a media launcher optimized for the Tesla in-car browser. It presents 
 - **Recently Used row** — the apps you launch most often appear at the top on your next visit, stored locally in the browser
 - **Instant search** — filter tiles by name, or type a URL / search query and press Enter to navigate directly
 - **Fullscreen mode** — tap the fullscreen button in the upper-right corner to enter Tesla theater (fullscreen) mode via a YouTube redirect; one additional tap on the YouTube page is required to confirm
+- **Waze follow mode** — the Waze tile opens a full-screen map that re-centres on the car every 10 s (zoom controls, one tap to the full Waze app for search and directions); allow the car's GPS (location) for the site in the browser
 - **Animated backgrounds** — Gradient, Stars, Road, Aurora, Grid, or Random
 - **Bilingual UI** — English and French, remembered per device
 - **PWA** — installs as a web app and loads instantly even on a weak signal
@@ -40,7 +41,7 @@ Please check the [existing issues](https://github.com/cinoche/cinoche.github.io/
 | Sports | DAZN, Twitch, TSN, RDS, FuboTV |
 | Music | YouTube Music, Ohdio, TuneIn |
 | Games | Chess.com, Poki, GeForce Now, Xbox Cloud |
-| Tools | Google Maps, Waze Live Map, ABRP, PlugShare, Windy, MétéoMédia, Yelp, Reddit |
+| Tools | Google Maps, Waze, ABRP, PlugShare, Windy, MétéoMédia, Yelp, Reddit |
 
 ---
 
